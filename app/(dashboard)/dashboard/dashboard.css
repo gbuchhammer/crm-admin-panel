@@ -1,0 +1,253 @@
+.dashboard {
+  max-width: 980px;
+}
+
+.dashboard__welcome {
+  margin-bottom: 24px;
+}
+
+.dashboard__welcome h2 {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-size: 20px;
+  color: var(--color-text);
+}
+
+.dashboard__welcome p {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--color-text-muted);
+  max-width: 560px;
+}
+
+.dashboard__stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.dashboard__stat {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.dashboard__stat-icon {
+  width: 38px;
+  height: 38px;
+  min-width: 38px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dashboard__stat--primary .dashboard__stat-icon {
+  background: #F1E6FA;
+  color: var(--color-primary);
+}
+
+.dashboard__stat--danger .dashboard__stat-icon {
+  background: #FDE4E8;
+  color: var(--color-danger-dark);
+}
+
+.dashboard__stat--accent .dashboard__stat-icon {
+  background: #DDF6F1;
+  color: var(--color-accent-dark);
+}
+
+.dashboard__stat-value {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.dashboard__stat-label {
+  margin: 2px 0 0;
+  font-size: 11.5px;
+  color: var(--color-text-muted);
+}
+
+.dashboard__note {
+  background: #FAF9FD;
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+}
+
+.dashboard__note p {
+  margin: 0;
+  font-size: 12px;
+  color: var(--color-text-muted);
+  line-height: 1.6;
+}
+
+/* ---------- Gráfico de transacciones (Total > Perfil > Usuario) ---------- */
+
+.tx-chart {
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 20px 22px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+.tx-chart__header h3 {
+  margin: 0 0 4px;
+  font-family: var(--font-display);
+  font-size: 15px;
+  color: var(--color-text);
+}
+
+.tx-chart__header p {
+  margin: 0 0 16px;
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+.tx-chart__filters {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.tx-chart__level-tabs {
+  display: flex;
+  gap: 4px;
+  background: #F0F0F5;
+  border-radius: var(--radius-sm);
+  padding: 4px;
+}
+
+.tx-chart__level-tab {
+  border: none;
+  background: none;
+  border-radius: 6px;
+  padding: 8px 14px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.tx-chart__level-tab.is-active {
+  background: #fff;
+  color: var(--color-primary);
+  box-shadow: var(--shadow-sm);
+}
+
+.tx-chart__select {
+  width: auto;
+  min-width: 170px;
+  height: 38px;
+}
+
+.tx-chart__scope {
+  margin: 0 0 18px;
+  font-size: 12px;
+  color: var(--color-text-muted);
+  font-style: italic;
+}
+
+.tx-chart__loading {
+  margin: 0;
+  font-size: 13px;
+  color: var(--color-text-muted);
+  padding: 20px 0;
+}
+
+.tx-chart__body {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+
+.tx-chart__donut {
+  position: relative;
+  width: 170px;
+  height: 170px;
+  flex-shrink: 0;
+}
+
+.tx-chart__center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.tx-chart__center-value {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.tx-chart__center-label {
+  font-size: 10.5px;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.tx-chart__legend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  flex: 1;
+  min-width: 240px;
+}
+
+.tx-chart__legend li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--color-text);
+}
+
+.tx-chart__dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.tx-chart__legend-label {
+  font-weight: 600;
+  flex: 1;
+}
+
+.tx-chart__legend-value {
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+@media (max-width: 760px) {
+  .dashboard__stats {
+    grid-template-columns: 1fr 1fr;
+  }
+  .tx-chart__body {
+    justify-content: center;
+    text-align: left;
+  }
+}
