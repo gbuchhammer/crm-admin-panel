@@ -33,7 +33,7 @@ export default function ClientInfoCard({ data, email, onEmailChange, onEmailSave
           </div>
         </div>
         <p className="client-info-card__dni">
-          CI: {data.dni}
+          DNI: {data.dni}
           {data.complemento ? ` (Compl. ${data.complemento})` : ''}
         </p>
 

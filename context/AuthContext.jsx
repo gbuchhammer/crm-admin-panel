@@ -10,7 +10,7 @@ const STORAGE_KEY = 'yapero.session';
 const DEMO_USERS = {
   T00001: {
     password: '123456',
-    name: 'Guillermo Buchhammer',
+    name: 'PRUEBA 1 USUARIO',
     role: 'administrador',
     roleLabel: 'Administrador',
   },

@@ -29,7 +29,7 @@ export default function Sidebar({ collapsed, onToggle }) {
           Y
         </div>
         <div className="sidebar__brand-text">
-          <span className="sidebar__brand-name">Comapny YP Admin</span>
+          <span className="sidebar__brand-name">Yape Admin</span>
           <span className="sidebar__brand-subtitle">Gestión de Clientes</span>
         </div>
       </div>

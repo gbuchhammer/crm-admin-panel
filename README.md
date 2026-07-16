@@ -122,30 +122,62 @@ pasó de tener estado local a simplemente consumir ese contexto.
 
 ## Pantalla Dashboard
 
-Además de las tarjetas de indicadores, incluye un **gráfico de dona con leyenda**
-(`components/dashboard/TransactionsChart.jsx`, con `recharts`) que muestra el total de
-transacciones divididas por tipo de operación:
+Para los perfiles **Administrador** y **Supervisor**, el Dashboard ahora es una vista
+interactiva de dos zonas:
 
-- Bloqueos ejecutados
-- Desbloqueos ejecutados
-- Enlaces de validación generados
-- Abonos Procesados
-- Débitos Procesados
-- Reseteos de PIN
+### Zona principal — tarjetas resumen (clicables)
 
-Cada tipo tiene su propio color, tanto en el gráfico como en la leyenda (que además
-muestra cantidad y porcentaje).
+Cinco tarjetas que funcionan como botones/pestañas (`components/dashboard/SummaryCards.jsx`):
 
-**Filtro escalonado** (Total de transacciones → Perfil → Usuario), con tres pestañas:
-- **Total de Transacciones** (por defecto): agrega los datos de todos los usuarios.
-- **Por Perfil**: aparece un selector de perfil (Administrador/Supervisor/Agente) y el
-  gráfico se recalcula sumando solo los usuarios de ese perfil.
-- **Por Usuario**: además del selector de perfil (para acotar la lista), aparece un
-  segundo selector con los usuarios de ese perfil por nombre; el gráfico muestra
-  entonces las transacciones de esa persona específica.
+- **Clientes Atendidos** (número único)
+- **Bloqueos** / **Desbloqueos** (dos números en una misma tarjeta)
+- **Enlaces de Validación** (número único)
+- **Abonos** / **Débitos** (dos números en una misma tarjeta)
+- **Reseteos de PIN** (número único)
 
-Los datos (roster de usuarios de ejemplo por perfil + conteos por tipo de transacción)
-están en `lib/mockDashboard.js`, listos para reemplazar por tu servicio de reportes real.
+Cada una tiene su ícono, y al hacer clic se resalta (borde morado) y actualiza **solo la
+zona secundaria** de abajo — no hay recarga de página ni navegación, es un simple cambio
+de estado de React.
+
+### Controles superiores (alineados con el título)
+
+- **Selector de período** (`components/dashboard/PeriodSelector.jsx`): combobox propio
+  con `Hoy` (por defecto), `Ayer`, `Últimos 3 días`, `Últimos 7 días`. Cambiar el período
+  recalcula **tanto las tarjetas principales como el detalle activo**.
+- **Exportar PDF**: cubre toda la vista (zona principal + secundaria). Está simulado con
+  un estado de carga breve — al no haber backend, no genera un PDF real todavía (mismo
+  criterio que "PDF Estado de Cuenta" en Clientes).
+
+### Zona secundaria — detalle por tarjeta
+
+| Tarjeta | Contenido |
+|---|---|
+| Clientes Atendidos | El gráfico de dona Total→Perfil→Usuario que ya existía (`TransactionsChart.jsx`, sin cambios) |
+| Bloqueos y Desbloqueos | 10 tarjetas por motivo (Fraude, Fatca, Robo/Pérdida, etc.) con su barra roja/verde, + tabla de agentes (`BloqueosDesbloqueosDetail.jsx`) |
+| Enlaces de Validación | Tabla de agentes con enlaces generados y estado (`EnlacesDetail.jsx`) |
+| Abonos y Débitos | Dos tarjetas de monto total (Abonos/Débitos) + tabla de agentes con su desglose (`AbonosDebitosDetail.jsx`) |
+| Reseteos de PIN | Tabla de agentes con variación % y estado (`ReseteosPinDetail.jsx`) |
+
+Todas las tablas usan un componente compartido (`components/dashboard/DataTable.jsx`) con:
+- **Paginación** (anterior/siguiente + "Página X de Y").
+- **Exportar Excel**: genera un `.csv` real en el navegador (sin backend ni librerías) que
+  Excel abre nativamente — no es una simulación, la descarga funciona de verdad
+  (`lib/exportCsv.js`).
+
+Los datos de todas estas vistas (tarjetas, categorías de bloqueo, rosters de agentes)
+viven en `lib/mockDashboard.js` y se re-escalan según el período elegido mediante un
+multiplicador simple — listos para reemplazar por consultas reales a tu servicio de
+reportes.
+
+### Vista para el perfil Agente
+
+El perfil `agente` ve una pantalla completamente distinta y fija
+(`components/dashboard/AgentePersonalDashboard.jsx`), sin selector de período ni
+exportar PDF: un resumen personal de sus propias operaciones del día — 4 tarjetas
+(Clientes atendidos, Bloqueos realizados, Enlaces generados, Abonos/Débitos), una tabla
+de "Actividad Reciente", y a la derecha un panel morado de "Límite Diario" (barras de
+progreso de abonos/débitos contra su límite) junto con una "Distribución de Hoy" por
+tipo de operación.
 
 ## Pantalla Clientes
 

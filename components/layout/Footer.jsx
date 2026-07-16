@@ -6,7 +6,7 @@ export default function Footer() {
   return (
     <footer className="app-footer">
       <span>
-        Copyright © <span className="app-footer__brand">Company YP</span> {year}
+        Copyright © <span className="app-footer__brand">Yape</span> {year}
       </span>
     </footer>
   );
